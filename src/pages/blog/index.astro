@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout title="Blog" description="Articles and guides">
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <h1 class="mb-2 text-4xl font-bold text-gray-900">Blog</h1>
+    <p class="mb-12 text-gray-600">Guides, tips, and updates.</p>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <Card
+          title={post.data.title}
+          description={post.data.description}
+          href={`/blog/${post.id}`}
+          tag={post.data.tags[0]}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

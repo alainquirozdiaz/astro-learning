@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="mx-auto max-w-3xl px-6 py-20">
+    <div class="mb-6 flex flex-wrap gap-2">
+      {post.data.tags.map((tag: string) => (
+        <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+          {tag}
+        </span>
+      ))}
+    </div>
+    <h1 class="mb-4 text-4xl font-bold text-gray-900">{post.data.title}</h1>
+    <time class="mb-10 block text-sm text-gray-500">
+      {formatter.format(post.data.pubDate)}
+    </time>
+
+    <div class="prose prose-gray max-w-none">
+      <Content />
+    </div>
+
+    <div class="mt-16 border-t border-gray-100 pt-8">
+      <Button href="/blog" variant="ghost">&larr; Back to Blog</Button>
+    </div>
+  </article>
+</BaseLayout>

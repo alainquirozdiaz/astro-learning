@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+
+const features = [
+  {
+    title: 'Zero JS by Default',
+    description: 'Astro ships zero JavaScript by default. Add interactivity only where you need it.',
+    tag: 'Performance',
+  },
+  {
+    title: 'Tailwind CSS v4',
+    description: 'Utility-first styling with the latest Tailwind, configured via the Vite plugin.',
+    tag: 'Styling',
+  },
+  {
+    title: 'Strict TypeScript',
+    description: 'Full type safety across your components, layouts, and content collections.',
+    tag: 'DX',
+  },
+  {
+    title: 'Content Collections',
+    description: 'Type-safe Markdown and MDX with built-in schema validation via Zod.',
+    tag: 'Content',
+  },
+  {
+    title: 'File-based Routing',
+    description: 'Every file in src/pages becomes a route automatically.',
+    tag: 'Routing',
+  },
+  {
+    title: 'SSG & SSR Ready',
+    description: 'Statically render at build time or add server rendering per-route.',
+    tag: 'Rendering',
+  },
+];
+---
+
+<BaseLayout title="Home" description="A production-ready Astro base project">
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-6 py-24 text-center">
+    <span class="mb-4 inline-block rounded-full bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-700">
+      Astro + Tailwind v4 + TypeScript
+    </span>
+    <h1 class="mb-6 text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+      Build faster with <br />
+      <span class="text-indigo-600">Astro Base</span>
+    </h1>
+    <p class="mx-auto mb-10 max-w-2xl text-lg text-gray-600">
+      A minimal yet complete starting point. Zero bloat, strict types, Tailwind out of the box,
+      and a clean folder structure ready to scale.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <Button href="/blog" size="lg">Read the Blog</Button>
+      <Button href="/about" variant="secondary" size="lg">About</Button>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="border-t border-gray-100 bg-gray-50 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="mb-12 text-center text-3xl font-bold text-gray-900">What's included</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((f) => <Card {...f} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

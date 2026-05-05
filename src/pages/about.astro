@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout title="About" description="About this Astro base project">
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <h1 class="mb-4 text-4xl font-bold text-gray-900">About</h1>
+    <p class="mb-6 text-lg text-gray-600">
+      This is a production-ready base project built with Astro, Tailwind CSS v4, and strict TypeScript.
+      It provides a clean foundation so you can focus on your product rather than configuration.
+    </p>
+    <ul class="mb-10 space-y-3 text-gray-700">
+      <li class="flex items-start gap-2">
+        <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
+        <span>Strict TypeScript for end-to-end type safety</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
+        <span>Tailwind CSS v4 via the official Vite plugin</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
+        <span>Reusable layout and component architecture</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
+        <span>Content collections with Zod schema validation</span>
+      </li>
+    </ul>
+    <Button href="/">Back to Home</Button>
+  </section>
+</BaseLayout>
