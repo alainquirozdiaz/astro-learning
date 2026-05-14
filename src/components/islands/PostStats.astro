@@ -1,0 +1,88 @@
+---
+// SERVER ISLAND — componente .astro puro, sin JS al cliente
+//
+// Por qué aplica la arquitectura de islas aquí:
+// - Todo el trabajo ocurre en el servidor en build-time (SSG) o request-time (SSR)
+// - El browser recibe HTML estático: 0 KB de JavaScript enviado
+// - Lee los archivos del content collection directamente — imposible hacerlo en el cliente
+// - Al usarse con `server:defer`, Astro envía el shell de la página primero
+//   y "rellena" esta isla en segundo plano, sin bloquear el resto del render
+//
+// Uso en una página: <PostStats server:defer />
+//   (server:defer requiere un adaptador SSR; en SSG el render es igual pero sin defer)
+
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+
+const totalPosts = posts.length;
+const totalWords = posts.reduce((acc, post) => {
+  const wordCount = post.body?.split(/\s+/).length ?? 0;
+  return acc + wordCount;
+}, 0);
+const avgWords = totalPosts > 0 ? Math.round(totalWords / totalPosts) : 0;
+const latestPost = posts.sort(
+  (a, b) =>
+    new Date(b.data.pubDate ?? 0).getTime() - new Date(a.data.pubDate ?? 0).getTime()
+)[0];
+
+const stats = [
+  { value: totalPosts.toString(), label: 'artículos', delay: '0ms' },
+  { value: totalWords.toLocaleString(), label: 'palabras totales', delay: '100ms' },
+  { value: avgWords.toString(), label: 'palabras promedio', delay: '200ms' },
+];
+---
+
+<div class="rounded-2xl border border-gray-200 bg-gray-50 p-6 space-y-4">
+  <div class="flex items-center gap-2">
+    <span class="h-2 w-2 rounded-full bg-green-400"></span>
+    <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">
+      Server Island — stats del blog
+    </p>
+  </div>
+
+  <div class="grid grid-cols-3 gap-4 text-center">
+    {stats.map(({ value, label, delay }) => (
+      <div class="stat-card" style={`animation-delay: ${delay}`}>
+        <p class="text-3xl font-bold text-indigo-600">{value}</p>
+        <p class="text-xs text-gray-500 mt-1">{label}</p>
+      </div>
+    ))}
+  </div>
+
+  {latestPost && (
+    <p class="text-xs text-gray-400 border-t border-gray-200 pt-3 fade-in" style="animation-delay: 300ms">
+      Último post: <span class="text-gray-700 font-medium">{latestPost.data.title}</span>
+    </p>
+  )}
+
+  <p class="text-[11px] text-gray-300 italic">
+    Renderizado en el servidor · 0 KB de JS enviado al browser
+  </p>
+</div>
+
+<style>
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .stat-card {
+    animation: slideUp 0.4s ease both;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.4s ease both;
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PostStats from '@/components/islands/PostStats.astro';
+import ReadingTimer from '@/components/islands/ReadingTimer';
+---
+
+<BaseLayout
+  title="Islands Demo"
+  description="Demostración de Server Island y Client Island en Astro"
+>
+  <div class="mx-auto max-w-3xl px-6 py-16 space-y-12">
+
+    <!-- Encabezado — transition:name lo "morfea" al navegar entre páginas -->
+    <header class="space-y-3" transition:animate="fade">
+      <span
+        class="inline-block rounded-full bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-700"
+        transition:name="islands-badge"
+      >
+        Arquitectura de Islas
+      </span>
+      <h1
+        class="text-4xl font-bold tracking-tight text-gray-900"
+        transition:name="islands-title"
+      >
+        Server Island vs Client Island
+      </h1>
+      <p class="text-gray-500 text-lg">
+        La misma página — dos tipos de isla, cada una en su dominio correcto.
+      </p>
+    </header>
+
+    <!-- SERVER ISLAND — slide desde la izquierda -->
+    <section class="space-y-3" transition:animate="slide">
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold text-gray-900">Server Island</h2>
+        <p class="text-sm text-gray-500">
+          Componente <code class="bg-gray-100 px-1.5 py-0.5 rounded text-indigo-600">.astro</code> —
+          ejecutado en el servidor. Accede al content collection y produce HTML puro.
+          Con <code class="bg-gray-100 px-1.5 py-0.5 rounded text-indigo-600">server:defer</code>
+          se envía al browser en segundo plano sin bloquear el render.
+          <strong class="text-gray-700"> 0 KB de JS.</strong>
+        </p>
+      </div>
+      <PostStats />
+    </section>
+
+    <hr class="border-gray-100" />
+
+    <!-- CLIENT ISLAND — fade -->
+    <section class="space-y-3" transition:animate="fade">
+      <div class="space-y-1">
+        <h2 class="text-xl font-semibold text-gray-900">Client Island</h2>
+        <p class="text-sm text-gray-500">
+          Componente React con
+          <code class="bg-gray-100 px-1.5 py-0.5 rounded text-indigo-600">client:visible</code> —
+          Astro envía el HTML inicial estático y solo carga e hidrata el JS
+          cuando el componente entra en el viewport. El timer no puede existir
+          en el servidor: necesita <code class="bg-gray-100 px-1.5 py-0.5 rounded text-indigo-600">useState</code>
+          y <code class="bg-gray-100 px-1.5 py-0.5 rounded text-indigo-600">setInterval</code>,
+          APIs exclusivas del browser.
+        </p>
+      </div>
+      <ReadingTimer client:visible />
+    </section>
+
+    <!-- Comparativa -->
+    <section
+      class="rounded-2xl bg-gray-50 border border-gray-200 p-6 space-y-4"
+      transition:animate="slide"
+    >
+      <h2 class="text-base font-semibold text-gray-900">¿Cómo elige Astro qué enviar?</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 text-xs uppercase tracking-wide">
+              <th class="py-2 pr-6">Característica</th>
+              <th class="py-2 pr-6">Server Island</th>
+              <th class="py-2">Client Island</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-gray-700">
+            <tr>
+              <td class="py-2.5 pr-6 font-medium">JS enviado</td>
+              <td class="py-2.5 pr-6 text-green-600 font-semibold">0 KB</td>
+              <td class="py-2.5 text-amber-600 font-semibold">Solo ese bundle</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-6 font-medium">Accede a la DB / FS</td>
+              <td class="py-2.5 pr-6">✅ Sí</td>
+              <td class="py-2.5">❌ No</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-6 font-medium">useState / eventos</td>
+              <td class="py-2.5 pr-6">❌ No</td>
+              <td class="py-2.5">✅ Sí</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-6 font-medium">Directiva Astro</td>
+              <td class="py-2.5 pr-6"><code class="bg-white border border-gray-200 rounded px-1">server:defer</code></td>
+              <td class="py-2.5"><code class="bg-white border border-gray-200 rounded px-1">client:visible</code></td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-6 font-medium">Archivo</td>
+              <td class="py-2.5 pr-6"><code class="bg-white border border-gray-200 rounded px-1">.astro</code></td>
+              <td class="py-2.5"><code class="bg-white border border-gray-200 rounded px-1">.tsx / .vue / .svelte</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
